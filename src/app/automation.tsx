@@ -168,6 +168,23 @@ const Automation = () => {
           </div>
         </div>
 
+        {/* Own product callout */}
+        <div className="mt-16 max-w-3xl mx-auto text-center px-4">
+          <p className="text-neutral-300 text-base md:text-lg leading-relaxed">
+            We also ship our own product:{" "}
+            <a
+              href="https://www.whatsappautomater.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-purple-300 hover:text-purple-200 underline underline-offset-2"
+            >
+              WhatsApp Automater
+            </a>
+            , WhatsApp automation software for AI chatbots, a CRM inbox, and bulk WhatsApp marketing
+            on the official Business API.
+          </p>
+        </div>
+
         {/* Interactive Demo Button */}
         <div className="text-center mt-16">
           <LoadingLink href="/services/ai-automation" className="group relative inline-block px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg text-white font-semibold text-lg transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/25 hover:scale-105 cursor-pointer">

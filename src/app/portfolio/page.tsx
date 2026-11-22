@@ -186,6 +186,40 @@ const Portfolio = () => {
           we&apos;ve helped businesses transform their ideas into powerful software.
         </p>
 
+        {/* Own product */}
+        <div className="max-w-3xl mx-auto mt-12 px-4">
+          <div className="rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 md:p-8 text-center md:text-left">
+            <p className="text-xs font-medium tracking-wide text-blue-400 uppercase mb-3">
+              Our Product
+            </p>
+            <h2 className="text-2xl md:text-3xl font-semibold text-white mb-3">
+              WhatsApp Automater
+            </h2>
+            <p className="text-neutral-300 text-sm md:text-base leading-relaxed mb-5">
+              Alongside client work, we build{" "}
+              <a
+                href="https://www.whatsappautomater.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-400 hover:text-blue-300 underline underline-offset-2"
+              >
+                WhatsApp Automater
+              </a>
+              — WhatsApp automation software with an AI chatbot, CRM shared inbox, and bulk WhatsApp
+              marketing on the official WhatsApp Business API.
+            </p>
+            <a
+              href="https://www.whatsappautomater.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-blue-300 transition-colors"
+            >
+              Visit WhatsApp Automater
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
         {/* Portfolio Grid */}
         <div className="max-w-7xl mx-auto py-20">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

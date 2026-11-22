@@ -155,6 +155,22 @@ const Footer = () => {
                 </Link>
               </li>
             </ul>
+
+            <h3 className="text-lg font-semibold mt-8 mb-4 bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400">
+              Our Products
+            </h3>
+            <ul className="space-y-3">
+              <li>
+                <a
+                  href="https://www.whatsappautomater.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neutral-300 hover:text-blue-400 transition-colors text-sm"
+                >
+                  WhatsApp Automater: WhatsApp automation software
+                </a>
+              </li>
+            </ul>
           </div>
 
           {/* Contact & Newsletter */}
