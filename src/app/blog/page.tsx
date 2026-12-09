@@ -50,13 +50,16 @@ export const metadata: Metadata = {
 
 const POSTS_PER_PAGE = 6;
 
+export const dynamic = 'force-static';
+
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams?: { page?: string };
+  searchParams?: Promise<{ page?: string }>;
 }) {
+  const resolvedSearchParams = searchParams ? await searchParams : {};
   const allPosts = getAllBlogPosts();
-  const currentPage = Number(searchParams?.page) || 1;
+  const currentPage = Number(resolvedSearchParams?.page) || 1;
 
   const featuredPost = allPosts[0];
   const otherPosts = allPosts.slice(1);
