@@ -10,12 +10,11 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'images.unsplash.com',
       },
-      // { // Add this new block
-      //   protocol: 'https',
-      //   hostname: 'cdn.example.com',
-      // },
     ],
   },
 };
 
 export default nextConfig;
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

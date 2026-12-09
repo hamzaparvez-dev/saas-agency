@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import blogData from '@/data/blog.json';
 
 export interface BlogPost {
   id: string;
@@ -25,6 +26,7 @@ export interface BlogPost {
 }
 
 const BLOG_DATA_PATH = path.join(process.cwd(), 'src/data/blog.json');
+const seededPosts = blogData as BlogPost[];
 
 // Initialize blog data file if it doesn't exist
 function initializeBlogData() {
@@ -922,23 +924,24 @@ Our social media automation solutions are customized to your business goals, bra
 
 // Get all blog posts
 export function getAllBlogPosts(includeUnpublished = false): BlogPost[] {
-  initializeBlogData();
-  
+  let posts: BlogPost[] = seededPosts;
+
   try {
-    const data = fs.readFileSync(BLOG_DATA_PATH, 'utf-8');
-    const posts: BlogPost[] = JSON.parse(data);
-    
-    if (includeUnpublished) {
-      return posts.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+    if (typeof fs.readFileSync === 'function') {
+      const data = fs.readFileSync(BLOG_DATA_PATH, 'utf-8');
+      posts = JSON.parse(data) as BlogPost[];
     }
-    
-    return posts
-      .filter(post => post.isPublished)
-      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
-  } catch (error) {
-    console.error('Error reading blog data:', error);
-    return [];
+  } catch {
+    posts = seededPosts;
   }
+    
+  if (includeUnpublished) {
+    return [...posts].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+  }
+    
+  return posts
+    .filter(post => post.isPublished)
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 }
 
 // Get blog post by slug

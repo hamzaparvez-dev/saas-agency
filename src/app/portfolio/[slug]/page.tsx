@@ -1,5 +1,6 @@
 "use client";
 
+import { use } from "react";
 import { notFound } from "next/navigation";
 import PricingNavbar from "@/components/pricing-navbar";
 import Footer from "@/components/footer";
@@ -850,13 +851,14 @@ const projectsData = {
 };
 
 interface CaseStudyPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export default function CaseStudyPage({ params }: CaseStudyPageProps) {
-  const project = projectsData[params.slug as keyof typeof projectsData];
+  const { slug } = use(params);
+  const project = projectsData[slug as keyof typeof projectsData];
 
   if (!project) {
     notFound();

@@ -12,14 +12,15 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 interface BlogPostPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 // Generate metadata for SEO
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const post = getBlogPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     return {
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   const seoTitle = post.seoTitle || post.title;
-  const baseUrl = 'https://www.genuinestack.com';
+  const baseUrl = 'https://www.genuinestack.org';
 
   return {
     title: `${seoTitle} | SaaS Development Blog`,
@@ -87,8 +88,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = getBlogPostBySlug(params.slug);
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const { slug } = await params;
+  const post = getBlogPostBySlug(slug);
 
   if (!post || !post.isPublished) {
     notFound();
@@ -106,7 +108,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     });
   };
 
-  const shareUrl = `https://www.genuinestack.com/blog/${post.slug}`;
+  const shareUrl = `https://www.genuinestack.org/blog/${post.slug}`;
   const shareText = `Check out this article: ${post.title}`;
 
   return (
@@ -120,7 +122,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             "@type": "BlogPosting",
             "headline": post.title,
             "description": post.metaDescription,
-            "image": `https://www.genuinestack.com${post.featuredImage}`,
+            "image": `https://www.genuinestack.org${post.featuredImage}`,
             "author": {
               "@type": "Person",
               "name": post.author.name,
@@ -131,14 +133,14 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               "name": "Genuine Stack",
               "logo": {
                 "@type": "ImageObject",
-                "url": "https://www.genuinestack.com/logo/logo.png"
+                "url": "https://www.genuinestack.org/logo/logo.png"
               }
             },
             "datePublished": post.publishedAt,
             "dateModified": post.updatedAt,
             "mainEntityOfPage": {
               "@type": "WebPage",
-              "@id": `https://www.genuinestack.com/blog/${post.slug}`
+              "@id": `https://www.genuinestack.org/blog/${post.slug}`
             },
             "articleSection": post.category,
             "keywords": post.metaKeywords,

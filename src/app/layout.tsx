@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Poppins, Lora } from 'next/font/google';
 import "./globals.css";
 import ClientWrapper from "@/components/client-wrapper";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from 'next/script';
 
 // Setup optimized fonts
@@ -21,7 +19,7 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.genuinestack.com/'), 
+  metadataBase: new URL('https://www.genuinestack.org/'),
   
   title: "Genuine Stack - SaaS Agency | Custom Software & AI Solutions",
   description: "Leading SaaS development agency specializing in custom software, API development, MVPs, and AI automation. Transform your ideas into powerful digital products..",
@@ -55,7 +53,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Genuine Stack - Premier SaaS Development Agency",
     description: "Transform your ideas into powerful software solutions. Expert SaaS development, custom APIs, MVP creation, and AI automation services.",
-    url: 'https://www.genuinestack.com',
+    url: 'https://www.genuinestack.org',
     siteName: 'Genuine Stack',
     images: [
       {
@@ -103,8 +101,6 @@ export default function RootLayout({
         <ClientWrapper>
           {children}
         </ClientWrapper>
-        <Analytics />
-        <SpeedInsights />
         
         {/* Chatbase Chatbot */}
         <Script
