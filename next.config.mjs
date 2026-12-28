@@ -12,6 +12,18 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/content-creation',
+        destination: '/content-creation.html',
+      },
+      {
+        source: '/content-creation/',
+        destination: '/content-creation.html',
+      },
+    ];
+  },
 };
 
 export default nextConfig;
